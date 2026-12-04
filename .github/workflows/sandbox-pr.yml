@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       step:
-        description: "open: new demo PR · push-fix: new commit in the latest demo PR · force-push: rebase, squash and force-push the latest demo PR"
+        description: "open: new demo PR · push-fix: new commit in the latest demo PR · force-push: rebase, squash and force-push the latest demo PR · re-request: ↻ re-request review from its reviewers"
         type: choice
-        options: [open, push-fix, force-push]
+        options: [open, push-fix, force-push, re-request]
         default: open
 
 permissions:
