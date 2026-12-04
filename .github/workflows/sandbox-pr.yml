@@ -1,0 +1,31 @@
+# Sandbox helper for the re-review bot: opens demo PRs as github-actions[bot] and pushes
+# follow-up changes, so one human account can play the reviewer.
+# Actions → "sandbox PR" → Run workflow → pick a step. Logic: .github/sandbox/step.sh
+name: sandbox PR
+
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "open: new demo PR · push-fix: new commit in the latest demo PR · force-push: rebase, squash and force-push the latest demo PR"
+        type: choice
+        options: [open, push-fix, force-push]
+        default: open
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: sandbox-pr
+
+jobs:
+  step:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - run: bash .github/sandbox/step.sh "$STEP"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STEP: ${{ inputs.step }}
