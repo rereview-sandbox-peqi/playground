@@ -14,6 +14,7 @@ export async function upload(file: Blob, endpoint: string): Promise<UploadResult
   for (let attempt = 0; attempt < RETRIES; attempt++) {
     try {
       const res = await fetch(endpoint, { method: "POST", body: file });
+      if (!res.ok) throw new Error(`upload failed: ${res.status}`);
       const body = await res.json();
       return { url: body.url, bytes: file.size };
     } catch (err) {
